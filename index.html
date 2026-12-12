@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Loot Lab — A Library of Curiosity</title>
+<meta name="description" content="Explore the family library: adventures, science, puzzles, art, collectibles and young authors.">
+<style>
+:root{--ink:#25234b;--muted:#6b6982;--pink:#ff6e9f;--yellow:#ffd45a;--blue:#6bc8f2;--mint:#9de5c2;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-weight:950;font-size:1.35rem;letter-spacing:-.04em}.logo span{color:#f05d91}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}
+.hero{margin:12px auto 30px;width:min(1120px,90%);border-radius:30px;padding:clamp(30px,6vw,70px);background:linear-gradient(120deg,#ffe0eb,#fff0b7 55%,#d9f3ff);position:relative;overflow:hidden}
+.hero:after{content:"📚";position:absolute;right:6%;bottom:-20px;font-size:clamp(100px,20vw,220px);transform:rotate(-12deg);opacity:.85}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-weight:850;font-size:.75rem;color:#a13f70}
+h1{font-size:clamp(2.5rem,6vw,5rem);line-height:.98;letter-spacing:-.065em;max-width:650px;margin:14px 0}
+.hero p{max-width:520px;color:#514e70;font-size:1.1rem}
+.search{display:flex;gap:10px;margin-top:24px;max-width:520px}.search input{flex:1;min-width:0;border:2px solid #fff;border-radius:14px;padding:14px 16px;font:inherit;box-shadow:0 4px 18px #514e7014}
+.search button,.pill{border:0;border-radius:14px;background:var(--ink);color:white;padding:13px 18px;font-weight:800;cursor:pointer}
+.wrap{width:min(1120px,90%);margin:45px auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.045em;margin:0}.sub{color:var(--muted);margin:5px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.filter{border:1px solid #e5e1ed;background:white;border-radius:999px;padding:8px 14px;font-weight:750;color:var(--ink);cursor:pointer}.filter.active{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:18px}
+.book{background:white;border:1px solid #eeeaf2;border-radius:20px;padding:12px;box-shadow:0 8px 24px #25234b0a;transition:.2s}.book:hover{transform:translateY(-4px);box-shadow:0 14px 30px #25234b16}
+.cover{height:205px;border-radius:13px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-weight:950;font-size:1.15rem;line-height:1.12;color:#25234b;letter-spacing:-.03em}
+.cover small{display:block;font-size:.72rem;letter-spacing:.05em;margin-top:12px;text-transform:uppercase}
+.book h3{font-size:1rem;line-height:1.2;margin:13px 2px 4px}.book p{margin:0 2px 5px;color:var(--muted);font-size:.86rem}
+.tag{display:inline-block;background:#f3f0f8;color:#625d79;padding:4px 8px;border-radius:999px;font-size:.72rem;font-weight:800;margin:5px 2px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{border-radius:24px;padding:28px;background:#e1f6ec}.panel:nth-child(2){background:#fce4ed}.panel h3{font-size:1.55rem;margin:0 0 8px}.panel p{color:#55536b}.panel .big{font-size:3rem}
+footer{margin-top:70px;background:#25234b;color:white;padding:35px max(5vw,20px);text-align:center}footer p{opacity:.8;margin:6px}
+.empty{display:none;color:var(--muted);padding:25px}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.hero:after{opacity:.22}.feature{grid-template-columns:1fr}.search{flex-direction:column}.search button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="logo">THE <span>LOOT</span> LAB ✦</div><nav><a href="#library">Library</a><a href="#collections">Collections</a><a href="#young-authors">Young Authors</a></nav></header>
+<section class="hero">
+<div class="eyebrow">A little shelf. A whole universe.</div>
+<h1>Open a book.<br>Find a new world.</h1>
+<p>Welcome to The Loot Lab — a colourful corner for curious minds, big adventures, clever puzzles and creative discoveries.</p>
+<div class="search"><input id="search" type="search" placeholder="Search titles, authors or topics…"><button onclick="filterBooks()">Explore books</button></div>
+</section>
+<main>
+<section class="wrap" id="library">
+<div class="section-head"><div><h2>Explore the library</h2><p class="sub">A growing catalogue of favourites and discoveries.</p></div><span class="tag">Family collection</span></div>
+<div class="filters" id="filters">
+<button class="filter active" data-cat="All">All books</button><button class="filter" data-cat="Adventure">Adventure</button><button class="filter" data-cat="Science">Science</button><button class="filter" data-cat="Puzzles">Puzzles</button><button class="filter" data-cat="Art">Art & creativity</button><button class="filter" data-cat="Reference">Reference</button>
+</div>
+<div class="grid" id="books">
+<article class="book" data-cat="Adventure"><div class="cover" style="background:#ffe08a">MR. TICKLE<br>AND THE DRAGON<small>Roger Hargreaves</small></div><h3>Mr. Tickle and the Dragon</h3><p>Roger Hargreaves</p><span class="tag">Adventure</span></article>
+<article class="book" data-cat="Science"><div class="cover" style="background:#bceaff">THE PERIODIC<br>TABLE BOOK<small>DK · Our World in Pictures</small></div><h3>Our World in Pictures: Periodic Table Book</h3><p>DK</p><span class="tag">Science</span></article>
+<article class="book" data-cat="Puzzles"><div class="cover" style="background:#d8c9ff">LOGIC<br>PUZZLES<small>For Adults</small></div><h3>Logic Puzzles for Adults</h3><p>Publisher to verify</p><span class="tag">Puzzles</span></article>
+<article class="book" data-cat="Art"><div class="cover" style="background:#ffd0df">REJUVENATE<br>YOURSELF<small>Colouring book for adults</small></div><h3>Rejuvenate Yourself</h3><p>Dreamland</p><span class="tag">Art & creativity</span></article>
+<article class="book" data-cat="Art"><div class="cover" style="background:#c5edcf">PENCIL<br>SHADING<small>My Bumper · 5 books in 1</small></div><h3>My Bumper Pencil Shading</h3><p>Publisher to verify</p><span class="tag">Art & creativity</span></article>
+<article class="book" data-cat="Art"><div class="cover" style="background:#f7b9d4">KNOW ABOUT<br>PENCIL SHADING<small>Landscape IV</small></div><h3>Know About Pencil Shading – Landscape IV</h3><p>Shanti Children's Books</p><span class="tag">Art & creativity</span></article>
+<article class="book" data-cat="Puzzles"><div class="cover" style="background:#ffd9a6">INQUISITIVE<br>ANAGRAMS<small>Spellzee Word Games</small></div><h3>Inquisitive Anagrams</h3><p>Spellzee</p><span class="tag">Puzzles</span></article>
+<article class="book" data-cat="Adventure"><div class="cover" style="background:#c6e9ff">WHERE'S<br>WALLY?<small>The Fantastic Journey</small></div><h3>Where's Wally? The Fantastic Journey</h3><p>Martin Handford</p><span class="tag">Adventure</span></article>
+<article class="book" data-cat="Puzzles"><div class="cover" style="background:#f8d1a9">MORE<br>PUZZLES<small>Shakuntala Devi</small></div><h3>More Puzzles to Puzzle You</h3><p>Shakuntala Devi</p><span class="tag">Puzzles</span></article>
+<article class="book" data-cat="Puzzles"><div class="cover" style="background:#b9e8df">MINDful<br>PUZZLES<small>Visual brain teasers</small></div><h3>Mindful Puzzles</h3><p>Sevenoaks</p><span class="tag">Puzzles</span></article>
+<article class="book" data-cat="Adventure"><div class="cover" style="background:#f4b7b7">THE RISE OF<br>CRISTIANO RONALDO<small>Michael Part</small></div><h3>The Rise of Cristiano Ronaldo</h3><p>Michael Part</p><span class="tag">Biography</span></article>
+<article class="book" data-cat="Puzzles"><div class="cover" style="background:#d8e6b1">REASONS TO<br>WRITE RHYMES<small>Rob Bradley</small></div><h3>Reasons to Write Rhymes</h3><p>Rob Bradley</p><span class="tag">Creative writing</span></article>
+</div><p class="empty" id="empty">No matching books yet. Try another search.</p>
+</section>
+<section class="wrap" id="collections"><div class="section-head"><div><h2>More than books</h2><p class="sub">Collections that make this library uniquely ours.</p></div></div>
+<div class="feature">
+<div class="panel"><div class="big">🪙</div><h3>Coin Album</h3><p>A home for interesting coins and little pieces of history. The collection can grow with notes about each coin's origin and story.</p></div>
+<div class="panel"><div class="big">🐉</div><h3>Adventure shelves</h3><p>Explore the How to Train Your Dragon collection, Diary of a Wimpy Kid books and other stories waiting to be rediscovered.</p></div>
+</div></section>
+<section class="wrap" id="young-authors"><div class="panel"><div class="big">✍️</div><h3>Young Authors' Corner</h3><p><strong>Top 51 Killer Carnivores!!</strong> — an original project by Sarvesh.</p><p>A special space for home-grown stories, lists, research and creative projects by the young readers of The Loot Lab.</p></div></section>
+</main>
+<footer><strong>THE LOOT LAB ✦</strong><p>Read curious. Think big. Keep exploring.</p><p>Catalogue is growing — some shelf titles and editions are still being verified.</p></footer>
+<script>
+let active="All";
+function filterBooks(){const q=document.getElementById('search').value.toLowerCase();let shown=0;document.querySelectorAll('.book').forEach(b=>{const ok=(active==="All"||b.dataset.cat===active)&&b.innerText.toLowerCase().includes(q);b.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');active=btn.dataset.cat;filterBooks()}));
+document.getElementById('search').addEventListener('input',filterBooks);
+</script>
+</body></html>
