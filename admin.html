@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Loot Lab — Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf5;color:#242344;font:15px/1.5 system-ui,sans-serif}.wrap{max-width:850px;margin:35px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-weight:950;font-size:1.3rem}.logo span{color:#f05d91}a{color:#5442a5}.panel{background:white;border:1px solid #ece7ef;border-radius:18px;padding:22px;margin:18px 0}.step{display:flex;gap:14px;margin:17px 0}.n{flex:0 0 30px;height:30px;border-radius:50%;background:#242344;color:white;display:grid;place-items:center;font-weight:800}.btn{display:inline-block;background:#242344;color:white;text-decoration:none;padding:10px 15px;border-radius:10px;font-weight:750;margin:5px 7px 5px 0}.muted{color:#77748b}.code{background:#f5f2f8;padding:13px;border-radius:10px;overflow:auto;font:13px/1.5 ui-monospace,monospace;white-space:pre}
+</style></head><body><div class="wrap"><div class="top"><div class="logo">THE <span>LOOT</span> LAB · ADMIN</div><a href="index.html">← Back to library</a></div>
+<h1>Manage book covers</h1><p class="muted">Only admins with access to the private controls of the GitHub repository can publish changes. No password or GitHub token is stored in this website.</p>
+<div class="panel"><h2>Replace or add a cover</h2>
+<div class="step"><div class="n">1</div><div><b>Prepare the image</b><br>Use a clear, straight-on photo of the book's front cover. Crop out hands, floor and surrounding books. JPG, PNG or WebP works best.</div></div>
+<div class="step"><div class="n">2</div><div><b>Upload the image</b><br>Open the covers folder in the repository and choose Add file → Upload files. Use a simple filename such as <code>mr-tickle.jpg</code>. Commit the upload.</div></div>
+<div class="step"><div class="n">3</div><div><b>Connect the cover to its book</b><br>Open <code>covers.json</code>, choose Edit, and add or update the book title and image path as shown below. Commit the change.</div></div>
+<div class="step"><div class="n">4</div><div><b>Check the library</b><br>Refresh the homepage after GitHub Pages finishes deploying. The image will appear on the matching book card.</div></div>
+<a class="btn" href="https://github.com/lootlab-design/the-loot-lab/tree/main/covers" target="_blank" rel="noopener">Open covers folder ↗</a>
+<a class="btn" href="https://github.com/lootlab-design/the-loot-lab/edit/main/covers.json" target="_blank" rel="noopener">Edit cover list ↗</a>
+</div>
+<div class="panel"><h2>Example covers.json entry</h2><div class="code">{
+  "Mr. Tickle and the Dragon": "covers/mr-tickle-dragon.jpg",
+  "Mr. Happy": "covers/mr-happy.jpg"
+}</div><p class="muted">Keep the book title exactly as it appears in the catalogue. Use a relative path beginning with <code>covers/</code>. To remove a cover, change its value to <code>null</code> or delete that entry.</p></div>
+<div class="panel"><h2>Cover photo checklist</h2><ul><li>Entire front cover visible and in focus</li><li>Title and author readable where possible</li><li>One book per image</li><li>No screenshots of search results or unrelated book covers</li><li>Use photos you own or images you have permission to publish</li></ul></div>
+<p class="muted">The Loot Lab · Admin tools are hosted free with GitHub Pages. GitHub account access controls who can publish changes.</p>
+</div></body></html>
